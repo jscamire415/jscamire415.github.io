@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Docs — Josh Camire</title>
+<meta name="description" content="Long-form project documentation by Josh Camire — design docs, agent specs, submissions, and demo scripts." />
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #0b0f19;
+    --bg-soft: #0e1422;
+    --card-bg: #131a2c;
+    --card-bg-hover: #161e34;
+    --accent-ai: #8b5cf6;
+    --accent-data: #00a1e0;
+    --accent-success: #10b981;
+    --accent-warn: #f59e0b;
+    --text-light: #f4f5f7;
+    --text-soft: #cbd5e1;
+    --text-mute: #94a3b8;
+    --text-dim: #64748b;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --font-mono: 'Fira Code', 'SF Mono', 'Courier New', monospace;
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-main);
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-data); text-decoration: none; transition: color 0.15s; }
+  a:hover { color: var(--accent-ai); }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 0.4em; font-weight: 700; letter-spacing: -0.02em; color: var(--text-light); }
+  h1 { font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; }
+  p { margin: 0 0 1em; color: var(--text-soft); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Topnav */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 15, 25, 0.92);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topnav .brand {
+    color: var(--text-light); font-family: var(--font-mono);
+    font-size: 0.92rem; font-weight: 600; text-decoration: none;
+  }
+  .topnav .brand .prompt { color: var(--accent-success); margin-right: 6px; }
+  .topnav .links { display: flex; gap: 22px; align-items: center; }
+  .topnav .links a {
+    color: var(--text-mute); font-family: var(--font-mono);
+    font-size: 0.86rem; text-decoration: none;
+  }
+  .topnav .links a:hover { color: var(--accent-success); }
+
+  /* Hero */
+  .hero { padding: 56px 0 32px; border-bottom: 1px solid var(--border); }
+  .hero .hero-meta {
+    font-family: var(--font-mono); color: var(--accent-success);
+    font-size: 0.85rem; margin-bottom: 14px;
+  }
+  .hero .lede {
+    font-size: 1.08rem; color: var(--text-soft); max-width: 70ch; margin: 12px 0 0;
+  }
+
+  /* Doc list */
+  .doc-section { padding: 48px 0; }
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--font-mono); font-size: 0.82rem;
+    letter-spacing: 0.1em; color: var(--text-mute);
+    text-transform: uppercase; margin-bottom: 14px;
+    padding-bottom: 14px; border-bottom: 1px dashed var(--border-strong);
+  }
+  .section-title .marker { color: var(--accent-success); }
+  .section-subtitle { font-size: 1.6rem; margin-bottom: 8px; font-weight: 700; }
+
+  .doc-grid { display: grid; gap: 18px; margin-top: 24px; }
+
+  .doc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 26px;
+    display: flex; flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .doc-card:hover {
+    border-color: var(--accent-ai);
+    transform: translateY(-2px);
+    background: var(--card-bg-hover);
+  }
+  .doc-card.placeholder { opacity: 0.55; }
+  .doc-card.placeholder:hover { transform: none; border-color: var(--border); background: var(--card-bg); }
+
+  .doc-card .doc-meta {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--accent-ai); margin-bottom: 8px; letter-spacing: 0.04em;
+  }
+  .doc-card.placeholder .doc-meta { color: var(--text-dim); }
+  .doc-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .doc-card p { font-size: 0.94rem; color: var(--text-soft); margin-bottom: 14px; flex: 1; }
+
+  .doc-card .doc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .doc-tag {
+    font-family: var(--font-mono); font-size: 0.74rem;
+    padding: 3px 9px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.03); color: var(--text-mute);
+    border: 1px solid var(--border);
+  }
+
+  .doc-card .doc-action {
+    font-family: var(--font-mono); font-size: 0.86rem;
+    padding-top: 12px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .doc-card .doc-action a { color: var(--accent-data); font-weight: 600; }
+  .doc-card .doc-action a:hover { color: var(--accent-ai); }
+  .doc-card .doc-action .size { color: var(--text-dim); }
+  .doc-card.placeholder .doc-action { color: var(--text-dim); }
+
+  /* View toggle */
+
+  /* Footer */
+  footer {
+    padding: 30px 0 56px; border-top: 1px solid var(--border);
+    color: var(--text-dim); font-family: var(--font-mono); font-size: 0.82rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  footer a { color: var(--accent-data); }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="../"><span class="prompt">~/</span>jscamire / docs</a>
+    <div class="links">
+      <a href="../">portfolio</a>
+      <a href="../#work">work</a>
+      <a href="../#contact">contact</a></div>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-meta">› project_docs · long-form artifacts · 2026.06</div>
+      <h1>Project Documentation</h1>
+      <p class="lede">
+        Long-form artifacts produced during the work — design docs, agent specs, submissions, and demo scripts. Each is meant to be read cold by someone who wasn't in the room.
+      </p>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <div class="wrap">
+      <div class="section-title"><span class="marker">[01]</span> available now</div>
+      <div class="section-subtitle">Creative Marketing Agent</div>
+
+      <div class="doc-grid">
+        <article class="doc-card placeholder">
+          <div class="doc-meta">// design doc · v8 · 2026.06.24<span class="internal-tag">internal · not public</span></div>
+          <h3>Creative Marketing Agent — Design Document v8</h3>
+          <p>
+            15-section canonical reference for the headless multi-surface agent: purpose &amp; scope, multi-surface architecture, MCP integration layer, research inputs, creative philosophy, agent topology, subagents, variables, actions &amp; backing logic, gating, framework map, configuration, 10-phase work log, next steps. Renders Mermaid diagrams.
+          </p>
+          <p style="font-size: 0.86rem; color: var(--text-mute); margin-bottom: 14px;">
+            Contains Salesforce-internal references (org identifiers, repository paths, security-review specifics, governance-process details). Not appropriate for public hosting — available on request through Salesforce-internal channels.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">agentforce</span>
+            <span class="doc-tag">agent_script</span>
+            <span class="doc-tag">multi_surface</span>
+            <span class="doc-tag">mcp</span>
+            <span class="doc-tag">marketing_cloud</span>
+            <span class="doc-tag">mermaid</span>
+          </div>
+          <div class="doc-action">
+            <span>available on request</span>
+            <span class="size">~170 KB</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <div class="wrap">
+      <div class="section-title"><span class="marker">[02]</span> rendering soon</div>
+      <div class="section-subtitle">Companion artifacts</div>
+      <p class="lede" style="margin: 0 0 20px;">
+        Markdown source already exists for these; HTML renders in the same dark template are queued.
+      </p>
+
+      <div class="doc-grid">
+        <article class="doc-card placeholder">
+          <div class="doc-meta">// spec</div>
+          <h3>Agent Spec — Subagents, Variables, Gating</h3>
+          <p>Lower-level companion to the design doc. Maintained as the agent evolves; used as the behavioral baseline for diagnostic preview sessions.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">spec</span><span class="doc-tag">agentforce</span>
+          </div>
+          <div class="doc-action"><span>queued</span><span class="size">md → html</span></div>
+        </article>
+
+        <article class="doc-card placeholder">
+          <div class="doc-meta">// submission</div>
+          <h3>MC Headless Hackathon — Slack-Native Campaigns</h3>
+          <p>Slide-by-slide content for the headless-marketing hackathon: challenge framing, build description, architecture box stack, three-bullet recap.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">hackathon</span><span class="doc-tag">marketing_cloud</span>
+          </div>
+          <div class="doc-action"><span>queued</span><span class="size">md → html</span></div>
+        </article>
+
+        <article class="doc-card placeholder">
+          <div class="doc-meta">// video</div>
+          <h3>Slack-Focused Demo Video — Script + Shot List</h3>
+          <p>5:05 script and 10-shot recording guide for the Slack-native flow: <code style="font-family:var(--font-mono);color:var(--accent-ai);background:rgba(139,92,246,0.1);padding:1px 5px;border-radius:3px;font-size:0.86em;">/campaign-build</code> → wizard thread → team review → Typeface design delivery.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">video</span><span class="doc-tag">demo</span><span class="doc-tag">hyperframes</span>
+          </div>
+          <div class="doc-action"><span>queued</span><span class="size">md → html</span></div>
+        </article>
+
+        <article class="doc-card placeholder">
+          <div class="doc-meta">// foundation</div>
+          <h3>Data 360 Baseball Card Setup</h3>
+          <p>Checkpointed walk-through that stands up the Data 360 Unified Profile foundation in a fresh org: CRM Connector → data streams → DMOs → Identity Resolution → Calculated Insight → pilot LWC.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">data_cloud</span><span class="doc-tag">data_360</span><span class="doc-tag">ssot_rest</span>
+          </div>
+          <div class="doc-action"><span>queued</span><span class="size">md → html</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div>// © <span id="yr"></span> josh camire · built with claude code</div>
+  <div><a href="../">← back to portfolio</a></div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
